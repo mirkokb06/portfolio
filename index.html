@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirco Rizzo | Portfolio</title>
+    <!-- Font moderna e pulita da Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET E VARIABILI --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        :root {
+            --bg-principal: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-main: #1a1d20;
+            --text-muted: #6c757d;
+            --accent: #4f46e5; /* Un blu/viola moderno e leggero per i dettagli */
+            --accent-soft: #eeecff;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent);
+        }
+
+        /* --- STRUTTURA DELLE SEZIONI --- */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 120px 20px 60px 20px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        /* --- HERO / INTRODUZIONE --- */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 60px;
+        }
+
+        .hero-badge {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--text-main);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+            transform: translateY(-2px);
+        }
+
+        /* --- CHI SONO --- */
+        .about-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .about-highlight {
+            background-color: #f1f3f5;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--accent);
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        /* --- PROGETTI & COMPETENZE --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--bg-principal);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- CONTATTI --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-item {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            color: var(--accent);
+        }
+
+        .contact-icon {
+            font-size: 1.3rem;
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-principal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            background-color: var(--bg-card);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-menu {
+                display: none; /* Semplificazione per mobile */
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">MR.</a>
+            <ul class="nav-menu">
+                <li><a href="#chi-sono">Chi Sono</a></li>
+                <li><a href="#progetti">Progetti</a></li>
+                <li><a href="#contatti">Contatti</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- INTRODUZIONE / HERO -->
+    <section id="home" class="hero">
+        <span class="hero-badge">Disponibile per nuove opportunità</span>
+        <h1>Ciao, sono Mirco Rizzo</h1>
+        <p>Studio come <strong>Operatore Informatico</strong>. In questo spazio puoi esplorare le competenze tecniche che ho appreso durante il mio percorso e trovare tutti i modi per metterti in contatto con me.</p>
+        <div class="cta-buttons">
+            <a href="#progetti" class="btn btn-primary">Guarda i Progetti</a>
+            <a href="#contatti" class="btn btn-secondary">Contattami</a>
+        </div>
+    </section>
+
+    <!-- SEZIONE CHI SONO -->
+    <section id="chi-sono">
+        <h2 class="section-title">Chi Sono</h2>
+        <div class="about-card">
+            <p class="about-text">
+                Sono uno studente di informatica a cui è sempre piaciuto il settore. Pratico sia in contesto privato che lavorativo, focalizzandomi principalmente sulle lavorazioni hardware e software.
+            </p>
+            <p class="about-text">
+                Durante le mie esperienze di tirocinio ho avuto l'opportunità di approfondire gli aspetti tecnici della mia professione, migliorando parallelamente anche le mie abilità relazionali e di interazione.
+            </p>
+            <div class="about-highlight">
+                <strong>Obiettivo futuro:</strong> Per quanto riguarda il prossimo anno, il mio obiettivo è continuare a lavorare nel mio posto di lavoro attuale per consolidare ulteriormente la mia esperienza.
+            </div>
+        </div>
+    </section>
+
+    <!-- SEZIONE PROGETTI SCOLASTICI -->
+    <section id="progetti">
+        <h2 class="section-title">Progetti Scolastici</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="project-icon">🌐</div>
+                <h3>Sviluppo Web</h3>
+                <p>Creazione e sviluppo strutturato di siti web dinamici e statici scritti in HTML e testati in ambiente locale tramite XAMPP.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">💾</div>
+                <h3>Database & SQL</h3>
+                <p>Sviluppo e affinamento delle abilità pratiche per l'interrogazione, la gestione e l'accesso sicuro ai database relazionali.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">🔑</div>
+                <h3>Sicurezza & Scripting</h3>
+                <p>Scrittura e implementazione di uno script dedicato alla conversione e cifratura delle password tramite algoritmo MD5.</p>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">☕</div>
+                <h3>Sito Bar Scolastico</h3>
+                <p>Attività di collaborazione in team mirata all'aggiornamento, alla manutenzione e al miglioramento delle funzionalità del sito web del bar d'istituto.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEZIONE CONTATTI -->
+    <section id="contatti">
+        <h2 class="section-title">Contatti</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                
+                <a href="mailto:mrizzo@scuola-borsa.it" class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <span>mrizzo@scuola-borsa.it</span>
+                </a>
+
+                <a href="tel:3336393278" class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>333 639 3278</span>
+                </a>
+
+                <a href="https://github.com/mirkokb06" target="_blank" class="contact-item">
+                    <span class="contact-icon">💻</span>
+                    <span>github.com/mirkokb06</span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Mirco Rizzo. Tutti i diritti riservati. Studente Operatore Informatico.</p>
+    </footer>
+
+</body>
+</html>
